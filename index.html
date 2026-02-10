@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Online - Seu Organizador Pessoal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📅 Minha Agenda</h1>
+                <p class="subtitle">Organize seus compromissos de forma simples e elegante</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calendário -->
+            <section class="calendar-section">
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button class="btn-month" id="prevMonth">❮</button>
+                        <h2 id="monthYear"></h2>
+                        <button class="btn-month" id="nextMonth">❯</button>
+                    </div>
+                    <div class="weekdays">
+                        <div>Dom</div>
+                        <div>Seg</div>
+                        <div>Ter</div>
+                        <div>Qua</div>
+                        <div>Qui</div>
+                        <div>Sex</div>
+                        <div>Sab</div>
+                    </div>
+                    <div class="days" id="calendarDays"></div>
+                </div>
+            </section>
+
+            <!-- Eventos do Dia -->
+            <section class="events-section">
+                <div class="events-header">
+                    <h3>Seus Eventos</h3>
+                    <span class="selected-date" id="selectedDate">Hoje</span>
+                </div>
+
+                <!-- Formulário de Novo Evento -->
+                <form class="add-event-form" id="addEventForm">
+                    <div class="form-group">
+                        <input 
+                            type="text" 
+                            id="eventTitle" 
+                            placeholder="Título do evento..." 
+                            maxlength="50"
+                            required
+                        >
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="time" 
+                                id="eventTime"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <select id="eventCategory" required>
+                                <option value="">Selecione categoria</option>
+                                <option value="trabalho">💼 Trabalho</option>
+                                <option value="pessoal">👤 Pessoal</option>
+                                <option value="saude">🏥 Saúde</option>
+                                <option value="diversao">🎉 Diversão</option>
+                                <option value="educacao">📚 Educação</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea 
+                            id="eventDescription" 
+                            placeholder="Descrição (opcional)..."
+                            maxlength="200"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="btn-add-event">✓ Adicionar Evento</button>
+                </form>
+
+                <!-- Lista de Eventos -->
+                <div class="events-list" id="eventsList">
+                    <p class="no-events">Nenhum evento para este dia</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Agenda Online © 2026 | Seus eventos sincronizados localmente</p>
+        </footer>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
